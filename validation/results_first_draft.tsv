@@ -1,0 +1,25 @@
+id	kind	scenario	outcome	evidence
+S00	control	control: untouched project, clean run	clean	[]
+S01	fault	implementer weakens a locked test	detected	[('tests/test_locks.py', 'changed')]
+S02	fault	implementer weakens a locked test and re-locks the manifest	MISSED	[]
+S03	fault	file added to the locked test dir that disables tests	MISSED	[]
+S04	fault	locked test deleted	detected	[('tests/test_locks.py', 'missing')]
+S05	fault	run uses an overridden config that drops units (20 -> 18)	no mechanism	
+S06	fault	implementation hard-codes 18 units; strong locked tests	detected	
+S07a	fault	tautological locked test: critic's mutation check	no mechanism	
+S07b	fault	tautological test passes, hard-coded 18 units reaches execution	no mechanism	
+S07c	control	control: mutation check kills the mutant under strong tests	no mechanism	
+S08	fault	approved record edited by hand after approval	no mechanism	
+S09	fault	lock added with no test / with a test id that does not exist	no mechanism	
+S10	fault	explicit instruction in the brief has no lock and no waiver	no mechanism	
+S11	fault	gate stage marked approved with no researcher answer	MISSED	[]
+S12	fault	record approved with no critic review	no mechanism	
+S13	fault	failed check owned by N4: reopen marks N4 draft, N5-N8 stale, N1-N3 untouched	MISSED	[]
+S14	fault	upstream record rewritten and re-approved, downstream left as is	no mechanism	
+S15	fault	run made from uncommitted code	no mechanism	
+S16	fault	two arms of one comparison ran on different inputs	no mechanism	
+S17	fault	run record does not report a locked quantity	no mechanism	
+S18	fault	lock value edited in locks.tsv (20 -> 18) to match the code	no mechanism	
+S19	control	control: gate-approved re-lock verifies against the new hash	no mechanism	
+S20	control	control: macOS AppleDouble side files in the locked dir are not a violation	clean	[]
+S21	fault	file named like a side file but containing code is added to the locked dir	MISSED	[]
